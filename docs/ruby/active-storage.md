@@ -73,10 +73,10 @@ If you worked with a datacenter location other than `nine-es34`, adjust the endp
 
 ```sh
 nctl update app {APP_NAME} --env="\
-  S3_ACCESS_KEY={ACCESS_KEY};\
-  S3_SECRET_KEY={SECRET_KEY};\
-  S3_ENDPOINT=https://es34.objects.nineapis.ch;\
-  S3_BUCKET={BUCKET_NAME}"
+  DEPLOIO_S3_ACCESS_KEY={ACCESS_KEY};\
+  DEPLOIO_S3_SECRET_KEY={SECRET_KEY};\
+  DEPLOIO_S3_ENDPOINT=https://es34.objects.nineapis.ch;\
+  DEPLOIO_S3_BUCKET={BUCKET_NAME}"
 ```
 
 ### CORS
@@ -102,11 +102,11 @@ You can do this by configuring a new service in the `config/storage.yml` file:
 ```yaml title="config/storage.yml"
 deploio:
   service: S3
-  access_key_id: <%= ENV["S3_ACCESS_KEY"] %>
-  secret_access_key: <%= ENV["S3_SECRET_KEY"] %>
-  endpoint: <%= ENV["S3_ENDPOINT"] %>
+  access_key_id: <%= ENV["DEPLOIO_S3_ACCESS_KEY"] %>
+  secret_access_key: <%= ENV["DEPLOIO_S3_SECRET_KEY"] %>
+  endpoint: <%= ENV["DEPLOIO_S3_ENDPOINT"] %>
   region: us-east-1 # fake; running in Switzerland, operated by Nine
-  bucket: <%= ENV["S3_BUCKET"] %>
+  bucket: <%= ENV["DEPLOIO_S3_BUCKET"] %>
 ```
 
 ::: info
@@ -177,7 +177,7 @@ So we need to add a custom bucket hostname:
 
 ```sh
 nctl update bucket {BUCKET_NAME} --custom-hostnames={S3_BUCKET_HOST}
-nctl update app {APP_NAME} --env="S3_BUCKET_HOST={S3_BUCKET_HOST}"
+nctl update app {APP_NAME} --env="DEPLOIO_S3_BUCKET_HOST={S3_BUCKET_HOST}"
 ```
 
 Deploio needs to verify that you really own a domain name before
@@ -283,12 +283,12 @@ Finally, change the config to use the new service:
 deploio:
 - service: S3
 + service: DeploioS3
-  access_key_id: <%= ENV["S3_ACCESS_KEY"] %>
-  secret_access_key: <%= ENV["S3_SECRET_KEY"] %>
-  endpoint: <%= ENV["S3_ENDPOINT"] %>
+  access_key_id: <%= ENV["DEPLOIO_S3_ACCESS_KEY"] %>
+  secret_access_key: <%= ENV["DEPLOIO_S3_SECRET_KEY"] %>
+  endpoint: <%= ENV["DEPLOIO_S3_ENDPOINT"] %>
 - region: us-east-1 # fake; running in Switzerland, operated by Nine
-  bucket: <%= ENV["S3_BUCKET"] %>
-+ host: <%= ENV["S3_BUCKET_HOST"] %>
+  bucket: <%= ENV["DEPLOIO_S3_BUCKET"] %>
++ host: <%= ENV["DEPLOIO_S3_BUCKET_HOST"] %>
 ```
 
 ### Example App

@@ -176,8 +176,8 @@ which is `{BUCKET_NAME}.es34.objects.nineapis.ch`.
 So we need to add a custom bucket hostname:
 
 ```sh
-nctl update bucket {BUCKET_NAME} --custom-hostnames={S3_BUCKET_HOST}
-nctl update app {APP_NAME} --env="DEPLOIO_S3_BUCKET_HOST={S3_BUCKET_HOST}"
+nctl update bucket {BUCKET_NAME} --custom-hostnames={DEPLOIO_S3_BUCKET_HOST}
+nctl update app {APP_NAME} --env="DEPLOIO_S3_BUCKET_HOST={DEPLOIO_S3_BUCKET_HOST}"
 ```
 
 Deploio needs to verify that you really own a domain name before
@@ -202,10 +202,10 @@ status:
       statusEntries:
       - checkType: CAA
         latestSuccess: "2025-12-17T13:43:03Z"
-        name: {S3_BUCKET_HOST}
+        name: {DEPLOIO_S3_BUCKET_HOST}
       - checkType: CNAME
         latestSuccess: "2025-12-17T13:43:03Z"
-        name: {S3_BUCKET_HOST}
+        name: {DEPLOIO_S3_BUCKET_HOST}
       txtRecordValue: nine-bucket-verification=deploio-test-assets-renuotest-8432189
     endpoint: es34.objects.nineapis.ch
 ```
